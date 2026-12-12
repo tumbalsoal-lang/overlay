@@ -10,16 +10,17 @@
 </style>
 </head>
 <body>
-<video id="v" src="Overlay-Laga-GreenScreen.mp4" autoplay loop muted playsinline webkit-playsinline></video>
-<canvas id="c" width="1920" height="1080"></canvas>
+<video id="v" src="Overlay-Laga-GreenScreen.mp4?v=2" autoplay loop muted playsinline webkit-playsinline></video>
+<canvas id="c" width="1920" height="852"></canvas>
 <script>
 const v = document.getElementById('v');
 const c = document.getElementById('c');
 const x = c.getContext('2d', { willReadFrequently: true });
-const W = 1920, H = 1080;
 v.muted = true;
 function draw() {
-  if (v.readyState < 2) return;
+  if (v.readyState < 2 || !v.videoWidth) return;
+  const W = v.videoWidth, H = v.videoHeight;
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   x.drawImage(v, 0, 0, W, H);
   const f = x.getImageData(0, 0, W, H), d = f.data;
   for (let i = 0; i < d.length; i += 4) {
